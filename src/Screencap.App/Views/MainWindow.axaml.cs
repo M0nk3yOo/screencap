@@ -57,6 +57,13 @@ public partial class MainWindow : Window
             RightInset.Width = 6;
         }
 
+        if (app.Settings is { WindowWidth: > 0, WindowHeight: > 0 } saved)
+        {
+            Width = Math.Max(MinWidth, saved.WindowWidth);
+            Height = Math.Max(MinHeight, saved.WindowHeight);
+            if (saved.WindowMaximized) WindowState = WindowState.Maximized;
+        }
+
         EmptyHint.Text = $"Bereich aufnehmen mit {app.FormatHotkey(app.Settings.RegionHotkey)}, " +
                          $"Vollbild mit {app.FormatHotkey(app.Settings.FullscreenHotkey)}";
         CaptureButton.Click += (_, _) => _ = app.CaptureIntoNewTabAsync();
@@ -84,6 +91,38 @@ public partial class MainWindow : Window
     internal void SelectTab(Capture capture)
     {
         if (_tabs.FirstOrDefault(t => t.Capture == capture) is { } tab) Select(tab);
+    }
+
+    protected override void OnSizeChanged(SizeChangedEventArgs e)
+    {
+        base.OnSizeChanged(e);
+        RememberWindowSize();
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == WindowStateProperty) RememberWindowSize();
+    }
+
+    private void RememberWindowSize()
+    {
+        if (_app is null || !IsVisible) return;
+        var settings = _app.Settings;
+        switch (WindowState)
+        {
+            case WindowState.Normal when Bounds.Width > 0 && Bounds.Height > 0:
+                settings.WindowWidth = Bounds.Width;
+                settings.WindowHeight = Bounds.Height;
+                settings.WindowMaximized = false;
+                break;
+            case WindowState.Maximized:
+                settings.WindowMaximized = true;
+                break;
+            default:
+                return;
+        }
+        _app.SaveSettingsSoon();
     }
 
     protected override void OnClosed(EventArgs e)

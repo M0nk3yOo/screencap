@@ -5,6 +5,9 @@ namespace Screencap.Core.Settings;
 /// <summary>Remembered tool settings (sizes in logical points, colors ARGB).</summary>
 public sealed class ToolMemory
 {
+    /// <summary>Name of the tool that was active last (EditorTool); empty = default.</summary>
+    public string LastTool { get; set; } = "";
+
     public uint Color { get; set; } = 0xFFFF3B30;
 
     /// <summary>Line width per tool name (Arrow, Rectangle, Ellipse).</summary>

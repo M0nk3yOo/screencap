@@ -84,6 +84,13 @@ public sealed class AppSettings
     /// <summary>Translucency of the editor window (0 = opaque, 100 = strongest glass effect).</summary>
     public int GlassIntensity { get; set; } = 40;
 
+    /// <summary>Size of the editor window in logical points; 0 = not saved yet.</summary>
+    public double WindowWidth { get; set; }
+
+    public double WindowHeight { get; set; }
+
+    public bool WindowMaximized { get; set; }
+
     /// <summary>Last used settings of the editor tools, so every tool starts the way it was left.</summary>
     public ToolMemory Tools { get; set; } = new();
 

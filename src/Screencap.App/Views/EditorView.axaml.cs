@@ -151,7 +151,8 @@ public partial class EditorView : UserControl
             if (_fitToWindow) ApplyFitZoom();
         };
 
-        SelectTool(EditorTool.Arrow);
+        SelectTool(Enum.TryParse<EditorTool>(Memory.LastTool, out var last) && last is not (EditorTool.Crop or EditorTool.ColorPicker)
+            ? last : EditorTool.Arrow);
         SelectColor(ArgbColor.FromUInt(_app.Settings.Tools.Color));
         UpdateHistoryButtons();
     }
@@ -766,6 +767,11 @@ public partial class EditorView : UserControl
         if (tool == EditorTool.ColorPicker && _canvas.Tool != EditorTool.ColorPicker) _toolBeforePicker = _canvas.Tool;
         _optionsDismissed = false;
         _canvas.Tool = tool;
+        if (tool is not (EditorTool.Crop or EditorTool.ColorPicker) && Memory.LastTool != tool.ToString())
+        {
+            Memory.LastTool = tool.ToString();
+            _app.SaveSettingsSoon();
+        }
         _canvas.StrokePoints = RememberedStroke(tool);
         // The color picker keeps the selection, so a picked color can recolor it.
         if (tool is not (EditorTool.Select or EditorTool.ColorPicker)) _canvas.Select(null);

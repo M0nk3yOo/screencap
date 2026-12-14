@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 – 2026-12-14
+
+- Der Editor merkt sich Fenstergröße (auch maximiert) und zuletzt benutztes Werkzeug, auch über Neustarts hinweg
+
 ## 1.0.6 – 2026-11-12
 
 - Vorschaufenster schließt sich nach der Aufnahme von selbst (Standard 5 Sekunden), ein Ring am Schließen-Knopf zeigt den Countdown; jede Aktion hält es offen. Dauer und Abschalten in den Einstellungen
